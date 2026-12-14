@@ -71,19 +71,46 @@
   .pstatus{padding-top:8px}
   .pstatus small{display:block;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:8px}
   .pstatus strong{font-size:.95rem;letter-spacing:.1em;text-transform:uppercase}
-  .mark-wrap{padding-top:96px;margin-left:clamp(0px,14vw,220px);max-width:760px;position:relative}
+  .mark-wrap{padding-top:96px;margin-left:clamp(0px,8vw,140px);max-width:1040px;position:relative}
   .mark-wrap::before{content:"";position:absolute;left:-34px;top:96px;bottom:0;width:1px;background:var(--margin-line)}
   .archive{color:var(--red);letter-spacing:.34em;text-transform:uppercase;font-size:.78rem;font-weight:600}
   .mark-wrap h1{margin-top:18px}
   .mark-sub{margin-top:26px;font-size:1.2rem;color:#3d3a33}
-  .mark-note{margin-top:64px;font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-weight:600}
-  .mark-card{margin-top:20px;border:1px solid rgba(20,19,16,.25);background:rgba(255,255,255,.55);padding:28px}
-  .mark-card p{font-size:1.05rem;color:#3d3a33;line-height:1.65;max-width:560px}
   .mark-btn{display:inline-block;margin-top:22px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.06em;padding:14px 26px}
   .mark-btn:hover{background:#0049c4}
+.mark-prompt{margin-top:18px;font-family:var(--script);color:var(--blue);font-size:clamp(1.2rem,2.4vw,1.55rem);line-height:1.4;max-width:640px;transform:rotate(-.6deg)}
+  .mark-count{margin-top:34px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);font-weight:600}
+  .mark-layout{margin-top:26px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:52px;align-items:start}
+  .mark-form{background:rgba(255,255,255,.55);border:1px solid rgba(20,19,16,.2);padding:30px 30px 26px;box-shadow:0 8px 22px rgba(20,19,16,.07)}
+  .field{margin-bottom:22px}
+  .field label{display:block;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+  .field input,.field textarea{width:100%;font-family:var(--sans);font-size:1.02rem;color:var(--ink);background:transparent;border:0;border-bottom:2px solid rgba(20,19,16,.28);padding:10px 2px;border-radius:0;outline:none}
+  .field textarea{font-family:var(--script);font-size:1.3rem;line-height:1.45;min-height:96px;resize:vertical;border:1px solid rgba(20,19,16,.28);padding:12px;background:rgba(251,248,241,.7)}
+  .field input:focus,.field textarea:focus{border-color:var(--blue)}
+  .field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+  .counter{text-align:right;font-size:.78rem;color:var(--faint);margin-top:6px;font-variant-numeric:tabular-nums}
+  .counter.near{color:var(--red);font-weight:700}
+  .field-error{display:none;margin-top:7px;font-size:.88rem;color:var(--red);font-weight:600}
+  .field-error.on{display:block}
+  .mark-submit{width:100%;border:0;cursor:pointer;font-family:var(--sans);font-size:1rem;min-height:54px}
+  .mark-status{display:none;margin-top:18px;padding:14px 16px;border-left:3px solid var(--blue);background:rgba(0,93,246,.06);font-size:.98rem;line-height:1.55;color:#3d3a33}
+  .mark-status.on{display:block}
+  .mark-email{display:inline-block;margin-top:18px;font-size:.92rem;color:var(--muted);text-underline-offset:3px}
+  .mark-email:hover{color:var(--blue)}
+  .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:26px;padding-top:8px}
+  .note{position:relative;background:#fffdf6;padding:30px 24px 22px;box-shadow:0 10px 24px rgba(20,19,16,.12);transform:rotate(-1.4deg)}
+  .note:nth-child(even){background:#fff;transform:rotate(1.3deg)}
+  .note::before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--red);box-shadow:0 2px 4px rgba(20,19,16,.35)}
+  .note-text{font-family:var(--script);font-size:1.32rem;line-height:1.45;word-wrap:break-word}
+  .note-sign{margin-top:18px;font-family:var(--script);font-size:1.2rem;text-align:right}
+  .note-date{margin-top:8px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-align:right}
+  .note-empty{background:transparent;border:2px dashed rgba(20,19,16,.35);box-shadow:none;text-align:center;padding:44px 26px 34px}
+  .note-empty::before{background:var(--faint)}
+  .note-empty .note-text{color:var(--muted)}
+  .note-empty p:last-child{margin-top:12px;font-size:.92rem;color:var(--faint)}
+  @media (max-width:900px){.mark-layout{grid-template-columns:1fr;gap:40px}.mark-form{max-width:520px}}
   .pen{position:fixed;right:28px;bottom:28px;z-index:30;width:62px;height:62px;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,93,246,.35);text-decoration:none}
   .pen:hover{background:#0049c4}
-  footer{max-width:1280px;margin:0 auto;padding:0 32px 44px 88px;color:var(--faint);font-size:.85rem;position:relative;z-index:1}
   @media (max-width:900px){
     .about-grid{grid-template-columns:1fr}
     .sticky{max-width:340px}
@@ -97,7 +124,6 @@
     nav{gap:22px} nav a{font-size:.72rem}
     .logo{font-size:1.2rem}
     main{padding:0 18px 100px 40px}
-    footer{padding:0 18px 40px 40px}
     .about-hero{padding-top:44px}
     .vol{top:64px}
     .proj-head{padding-top:44px}
@@ -215,15 +241,46 @@
       <p class="archive">Archive 07</p>
       <h1 class="mega">Leave a Mark.</h1>
       <p class="mark-sub">One signature. One note. Yours forever on the wall.</p>
-      <p class="mark-note">The wall opens soon</p>
-      <div class="mark-card">
-        <p>The guestbook isn&rsquo;t wired up yet &mdash; no fake sign-in, no fake entries. Until the wall goes live, leave your mark the honest way: send it by email and it&rsquo;ll be first on the wall when it opens.</p>
-        <a class="mark-btn" href="mailto:devkyng.dev@gmail.com?subject=Leaving%20a%20mark">Leave a mark by email</a>
+      <p class="mark-prompt">Worked with me, learned from me, or just passing through? Say something kind and sign your name.</p>
+      <p class="mark-count" id="mark-count">0 marks on the wall</p>
+      <div class="mark-layout">
+        <div class="mark-form" role="form" aria-label="Leave a mark">
+          <div class="field">
+            <label for="mark-name">Your name</label>
+            <input id="mark-name" type="text" maxlength="40" autocomplete="name" placeholder="Sign your name">
+            <p class="field-error" id="err-name">Add your name so the mark is signed.</p>
+          </div>
+          <div class="field">
+            <label for="mark-note-input">Your note</label>
+            <textarea id="mark-note-input" maxlength="140" placeholder="Say something kind&hellip;"></textarea>
+            <p class="counter" id="mark-counter">0 / 140</p>
+            <p class="field-error" id="err-note">Write a short note first.</p>
+          </div>
+          <div class="field">
+            <label for="mark-link">Link</label>
+            <input id="mark-link" type="url" inputmode="url" placeholder="Link (optional)">
+          </div>
+          <button type="button" class="mark-btn mark-submit" id="mark-submit">Pin my mark</button>
+          <p class="mark-status" id="mark-status" role="status"></p>
+          <a class="mark-email" href="mailto:devkyng.dev@gmail.com?subject=Leaving%20a%20mark">or leave a mark by email</a>
+        </div>
+        <div class="wall" id="mark-wall" aria-label="Marks on the wall">
+          <!-- Backend step: render one card per APPROVED mark like this (escape all user text):
+          <article class="note">
+            <p class="note-text">Note text here</p>
+            <p class="note-sign">&mdash; Name</p>
+            <p class="note-date">14 Dec 2026</p>
+          </article>
+          All marks in black ink. Count line: #mark-count. -->
+          <article class="note note-empty">
+            <p class="note-text">The wall is empty &mdash; for now.</p>
+            <p>Approved marks will be pinned here.</p>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 </main>
-<footer>Samuel &middot; Dev Kyng &middot; Minna, Nigeria</footer>
 <a class="pen" href="mailto:devkyng.dev@gmail.com" aria-label="Email Dev Kyng">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>
 </a>
@@ -248,6 +305,36 @@
   function route() { show(location.hash.replace("#", "") || "about"); }
   window.addEventListener("hashchange", route);
   route();
+
+  // Leave a Mark — UI only. Backend (storage + Kyng approval) wires in later;
+  // nothing is sent or stored yet, and the UI says so honestly.
+  (function () {
+    var nameEl = document.getElementById("mark-name");
+    var noteEl = document.getElementById("mark-note-input");
+    var counter = document.getElementById("mark-counter");
+    var status = document.getElementById("mark-status");
+    noteEl.addEventListener("input", function () {
+      counter.textContent = noteEl.value.length + " / 140";
+      counter.classList.toggle("near", noteEl.value.length >= 120);
+    });
+    function submitMark() {
+      var nameOk = nameEl.value.trim().length > 0;
+      var noteOk = noteEl.value.trim().length > 0;
+      document.getElementById("err-name").classList.toggle("on", !nameOk);
+      document.getElementById("err-note").classList.toggle("on", !noteOk);
+      if (!nameOk || !noteOk) {
+        status.classList.remove("on");
+        (nameOk ? noteEl : nameEl).focus();
+        return;
+      }
+      status.textContent = "The wall opens soon \u2014 marks aren\u2019t being collected yet. Check back shortly.";
+      status.classList.add("on");
+    }
+    document.getElementById("mark-submit").addEventListener("click", submitMark);
+    [nameEl, document.getElementById("mark-link")].forEach(function (el) {
+      el.addEventListener("keydown", function (e) { if (e.key === "Enter") submitMark(); });
+    });
+  })();
 </script>
 </body>
 </html>
