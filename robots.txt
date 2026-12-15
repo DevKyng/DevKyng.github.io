@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://devkyng.me/sitemap.xml
