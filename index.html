@@ -278,7 +278,7 @@
             <label for="mark-link">Link</label>
             <input id="mark-link" type="url" inputmode="url" placeholder="Link (optional)">
           </div>
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGw-NHwt5ZF62tYk" data-theme="light" style="margin-top:18px"></div>
+          <input id="mark-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button type="button" class="mark-btn mark-submit" id="mark-submit">Pin my mark</button>
           <p class="mark-status" id="mark-status" role="status"></p>
           <a class="mark-email" href="mailto:devkyng.dev@gmail.com?subject=Leaving%20a%20mark">or leave a mark by email</a>
@@ -303,7 +303,6 @@
 <a class="pen" href="mailto:devkyng.dev@gmail.com" aria-label="Email Dev Kyng">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>
 </a>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
   var VIEWS = {
     about:    { wordmark: "About.Kyng",    title: "About \u2014 Dev Kyng" },
@@ -362,12 +361,11 @@
       document.getElementById("err-name").classList.toggle("on", !nameOk);
       document.getElementById("err-note").classList.toggle("on", !noteOk);
       if (!nameOk || !noteOk) { status.classList.remove("on"); (nameOk ? noteEl : nameEl).focus(); return; }
-      var token = (window.turnstile && turnstile.getResponse()) || "";
       if (!token) { status.textContent = "Give the spam check a second to finish, then pin again."; status.classList.add("on"); return; }
       status.textContent = "Pinning\u2026"; status.classList.add("on");
       fetch(API + "/marks", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: nameEl.value.trim(), note: noteEl.value.trim(), link: linkEl.value.trim(), turnstile: token })
+        body: JSON.stringify({ name: nameEl.value.trim(), note: noteEl.value.trim(), link: linkEl.value.trim(), website: document.getElementById("mark-hp").value })
       }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (res.ok) {
@@ -376,10 +374,8 @@
         } else {
           status.textContent = "That didn\u2019t go through (" + (res.d.error || "error") + "). Try again, or use the email link below.";
         }
-        if (window.turnstile) turnstile.reset();
       }).catch(function () {
         status.textContent = "Network hiccup \u2014 your mark wasn\u2019t sent. Try again, or use the email link below.";
-        if (window.turnstile) turnstile.reset();
       });
     }
     document.getElementById("mark-submit").addEventListener("click", submitMark);
